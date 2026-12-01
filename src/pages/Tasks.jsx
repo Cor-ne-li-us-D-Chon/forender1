@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Plus, Search, SlidersHorizontal, Pencil, Trash2, CalendarDays, Check } from 'lucide-react';
+import { Plus, Search, SlidersHorizontal, Pencil, Trash2, CalendarDays, Bell, Check } from 'lucide-react';
 import api from '../services/api';
 import TaskModal from '../components/TaskModal';
 import Toast from '../components/Toast';
@@ -79,7 +79,7 @@ export default function Tasks() {
       {loading ? <div className="page-loading"><div className="spinner" /></div> : tasks.length ? <div className="task-list">{tasks.map((task) => (
         <article className={`task-row ${task.status === 'COMPLETED' ? 'completed' : ''}`} key={task.id}>
           <button className={`task-check ${task.status === 'COMPLETED' ? 'checked' : ''}`} onClick={() => updateStatus(task, task.status === 'COMPLETED' ? 'PENDING' : 'COMPLETED')} aria-label={task.status === 'COMPLETED' ? 'Reopen task' : 'Complete task'}>{task.status === 'COMPLETED' && <Check size={14} />}</button>
-          <div className="task-copy"><div><strong>{task.title}</strong><span className={`status status-${task.status.toLowerCase()}`}>{task.status.replace('_', ' ')}</span></div>{task.description && <p>{task.description}</p>}<div className="task-meta">{task.dueDate && <span className={new Date(task.dueDate) < new Date() && task.status !== 'COMPLETED' ? 'due-overdue' : ''}><CalendarDays size={14} /> {new Date(task.dueDate).toLocaleDateString()}</span>}<span className={`priority priority-${task.priority.toLowerCase()}`}>{task.priority}</span></div></div>
+          <div className="task-copy"><div><strong>{task.title}</strong><span className={`status status-${task.status.toLowerCase()}`}>{task.status.replace('_', ' ')}</span></div>{task.description && <p>{task.description}</p>}<div className="task-meta">{task.dueDate && <span className={new Date(task.dueDate) < new Date() && task.status !== 'COMPLETED' ? 'due-overdue' : ''}><CalendarDays size={14} /> {new Date(task.dueDate).toLocaleDateString()}</span>}{task.reminderAt && <span className="reminder-time"><Bell size={14} /> {new Date(task.reminderAt).toLocaleString()}</span>}<span className={`priority priority-${task.priority.toLowerCase()}`}>{task.priority}</span></div></div>
           <div className="task-actions"><button className="icon-btn" onClick={() => edit(task)} title="Edit"><Pencil size={17} /></button><button className="icon-btn danger" onClick={() => setConfirm(task)} title="Delete"><Trash2 size={17} /></button></div>
         </article>
       ))}</div> : <div className="empty-state large"><div className="empty-icon"><Check size={28} /></div><h3>No tasks found</h3><p>{search || status || priority || overdue ? 'Try changing your filters.' : 'Create a task to get started.'}</p>{!search && !status && !priority && !overdue && <button className="btn btn-primary" onClick={() => setModal(true)}>Add task</button>}</div>}

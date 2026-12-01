@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { CheckSquare2, LayoutDashboard, ListTodo, Settings, LogOut, Menu, X } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
+import TaskReminderAlerts from '../components/TaskReminderAlerts';
 
 export default function DashboardLayout() {
   const [open, setOpen] = useState(false);
@@ -21,6 +22,7 @@ export default function DashboardLayout() {
 
   return (
     <div className="app-shell">
+      <TaskReminderAlerts />
       <aside className={`sidebar ${open ? 'sidebar-open' : ''}`}>
         <div className="brand"><span className="brand-mark"><CheckSquare2 size={22} /></span><span>TaskFlow</span><button className="sidebar-close" onClick={() => setOpen(false)}><X size={20} /></button></div>
         <nav>
